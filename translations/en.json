@@ -6,6 +6,9 @@
 	"screens": {
 		"Recipes": {
 			"no_recipes_found": "Your recipe book seems to be empty.\nSo let's create recipes together!"
+		},
+		"ShoppingList": {
+			"empty_cart": "Your shopping list seems empty.\nLet's plan the grocery shopping together!"
 		}
 	},
 	"header": {
