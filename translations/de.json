@@ -9,6 +9,11 @@
 		},
 		"ShoppingList": {
 			"empty_cart": "Deine Einkaufsliste scheint leer zu sein.\nLass uns gemeinsam den Einkauf planen!"
+		},
+		"NotFound": {
+			"missing": "Wenn wir dich nicht sehen können, kannst du uns auch nicht sehen!",
+			"explanation": "Spaß beiseite, leider scheint etwas nicht ganz glatt gelaufen zu sein.",
+			"return": "Bitte kehre zur Rezeptübersicht zurück!"
 		}
 	},
 	"header": {
