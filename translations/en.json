@@ -1,0 +1,21 @@
+{
+	"titles": {
+		"recipes": "Recipes",
+		"shoppingList": "Shopping list"
+	},
+	"screens": {
+		"Recipes": {
+			"no_recipes_found": "Your recipe book seems to be empty.\nSo let's create recipes together!"
+		}
+	},
+	"header": {
+		"hello": "Hello",
+		"greetings": [
+			"How are you? ☺️",
+			"Good night 🌙",
+			"Good evening ✨",
+			"Good morning ☀️",
+			"Happy lunchtime 🍴"
+		]
+	}
+}
