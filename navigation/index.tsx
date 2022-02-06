@@ -83,7 +83,7 @@ function BottomTabNavigator() {
 				<Plus color="white" />
 			</Pressable>
 			<Pressable
-				onPress={() => console.log("Not implemented")}
+				onPress={() => navigation.navigate('NotFound')}
 				hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
 				style={{
 					position: 'absolute',
@@ -100,10 +100,35 @@ function BottomTabNavigator() {
       <BottomTab.Screen
         name="ShoppingList"
         component={ShoppingListScreen}
-        options={{
+        options={({ navigation }: RootTabScreenProps<'ShoppingList'>) => ({
           title: i18n.t('titles.shoppingList'),
           tabBarIcon: ({ color }) => <ShoppingBag color={color} />,
-        }}
+		  header: () => <AlimoniaHeader headerRight={() => (<>
+			<Pressable
+				onPress={() => navigation.navigate('Modal')}
+				hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+				style={{
+					position: 'absolute',
+					top: 85,
+					right: 85,
+				}}
+			>
+				<Plus color="white" />
+			</Pressable>
+			<Pressable
+				onPress={() => navigation.navigate('NotFound')}
+				hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+				style={{
+					position: 'absolute',
+					top: 85,
+					right: 30,
+				}}
+			>
+				<Settings color="white" />
+			</Pressable>
+			</>
+          )} />
+		})}
       />
     </BottomTab.Navigator>
   );

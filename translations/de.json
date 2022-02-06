@@ -6,6 +6,9 @@
 	"screens": {
 		"Recipes": {
 			"no_recipes_found": "Dein Rezeptbuch scheint leer zu sein.\nLass uns gemeinsam Rezepte anlegen!"
+		},
+		"ShoppingList": {
+			"empty_cart": "Deine Einkaufsliste scheint leer zu sein.\nLass uns gemeinsam den Einkauf planen!"
 		}
 	},
 	"header": {
