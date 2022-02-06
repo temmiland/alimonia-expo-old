@@ -2,13 +2,17 @@ import { StyleSheet, TouchableOpacity } from 'react-native';
 
 import { Text, View } from '../components/Themed';
 import { RootStackScreenProps } from '../types';
+import IconNotFound from '../assets/images/not_found.svg';
+import i18n from '../i18n';
 
 export default function NotFoundScreen({ navigation }: RootStackScreenProps<'NotFound'>) {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>This screen doesn't exist.</Text>
+	<IconNotFound width={250} height={250} />
+      <Text style={styles.title}>{ i18n.t('screens.NotFound.missing') }</Text>
+      <Text style={styles.link}>{ i18n.t('screens.NotFound.explanation') }</Text>
       <TouchableOpacity onPress={() => navigation.replace('Root')} style={styles.link}>
-        <Text style={styles.linkText}>Go to home screen!</Text>
+        <Text style={styles.linkText}>{ i18n.t('screens.NotFound.return') }</Text>
       </TouchableOpacity>
     </View>
   );
@@ -20,17 +24,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+	backgroundColor: '#212124'
   },
   title: {
     fontSize: 20,
     fontWeight: 'bold',
+	textAlign: 'center'
   },
   link: {
-    marginTop: 15,
+    marginTop: 16,
     paddingVertical: 15,
+	textAlign: 'center'
   },
   linkText: {
-    fontSize: 14,
+    fontSize: 15,
     color: '#2e78b7',
-  },
+	textAlign: 'center'
+  }
 });

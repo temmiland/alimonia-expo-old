@@ -9,6 +9,11 @@
 		},
 		"ShoppingList": {
 			"empty_cart": "Your shopping list seems empty.\nLet's plan the grocery shopping together!"
+		},
+		"NotFound": {
+			"missing": "If we can't see you, you can't see us!",
+			"explanation": "Joking aside, unfortunately something seems to have not gone quite smoothly.",
+			"return": "Please return to the recipe overview!"
 		}
 	},
 	"header": {
