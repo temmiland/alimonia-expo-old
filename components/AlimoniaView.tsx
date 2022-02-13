@@ -1,118 +1,126 @@
-import moment from 'moment';
-import i18n from '../i18n';
-import { Text, TextProps, View } from './Themed';
+
+import React from 'react'; import moment from 'moment';
+import { CompositeNavigationProp } from '@react-navigation/native';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList, RootTabParamList } from '../types';
+import { Text, View } from './Themed';
 import { Plus, Settings } from 'react-native-feather';
 import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import i18n from '../i18n';
 
+export interface AlimoniaViewProps {
+	navigation: CompositeNavigationProp<
+		BottomTabNavigationProp<RootTabParamList, keyof RootTabParamList>,
+		NativeStackNavigationProp<RootStackParamList, keyof RootStackParamList>
+	>,
+	addScreen: keyof RootStackParamList | keyof RootTabParamList,
+	children: React.ReactNode
+};
 
-export function AlimoniaView(props: TextProps) {
-	const { navigation, addScreen, children } = props;
-	return (
-		<View style={styles.container}>
-			<LinearGradient
-				colors={['rgba(77, 132, 30, 0.6)', 'transparent']}
-				style={styles.background}
-			/>
-			<View
-				style={{
-					zIndex: 99999,
-					width: '100%',
-					position: 'absolute',
-					top: 5,
-					backgroundColor: 'transparent'
-				}}
-			>
-				<Text
-					{...props}
-					style={[
-						props.style,
-						{
+export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
+
+	render() {
+		const { navigation, addScreen, children } = this.props;
+		return (
+			<View style={styles.container}>
+				<LinearGradient
+					colors={['rgba(77, 132, 30, 0.6)', 'transparent']}
+					style={styles.background}
+				/>
+				<View
+					style={{
+						zIndex: 99999,
+						width: '100%',
+						position: 'absolute',
+						top: 5,
+						backgroundColor: 'transparent'
+					}}
+				>
+					<Text
+						style={{
 							top: 70,
 							left: 25,
 							fontSize: 25,
 							fontWeight: '600'
-						}
-					]}
-				>
-					{i18n.t('header.hello') + ' ' + 'Temmi'}
-				</Text>
-				<Text
-					{...props}
-					style={[
-						props.style,
-						{
+						}}
+					>
+						{i18n.t('header.hello') + ' ' + 'Temmi'}
+					</Text>
+					<Text
+						style={{
 							top: 70,
 							left: 25,
 							fontSize: 14,
 							fontWeight: '300'
+						}}
+					>
+						{
+							i18n.t('header.greetings')[
+							moment().hour() >= 0 && moment().hour() <= 4
+								? 1
+								: moment().hour() >= 4 && moment().hour() <= 11
+									? 3
+									: moment().hour() >= 11 && moment().hour() <= 13
+										? 4
+										: moment().hour() >= 13 && moment().hour() <= 18
+											? 0
+											: moment().hour() >= 18 && moment().hour() <= 21
+												? 2
+												: 1
+							]
 						}
-					]}
-				>
-					{
-						i18n.t('header.greetings')[
-						moment().hour() >= 0 && moment().hour() <= 4
-							? 1
-							: moment().hour() >= 4 && moment().hour() <= 11
-								? 3
-								: moment().hour() >= 11 && moment().hour() <= 13
-									? 4
-									: moment().hour() >= 13 && moment().hour() <= 18
-										? 0
-										: moment().hour() >= 18 && moment().hour() <= 21
-											? 2
-											: 1
-						]
-					}
-				</Text>
-				<TouchableOpacity
-					activeOpacity={0.97}
-					onPress={() => { navigation.navigate(addScreen) }}
-					style={{
-						position: 'relative',
-						top: 23,
-						right: Platform.OS === 'ios' ? -255 : -270,
-						zIndex: 99999,
-						elevation: 99999,
-						width: 50,
-						height: 50,
-						borderRadius: 5
-					}}>
-					<Plus
-						color="white"
+					</Text>
+					<TouchableOpacity
+						activeOpacity={0.97}
+						onPress={() => { navigation.navigate(addScreen) }}
 						style={{
 							position: 'relative',
-							top: 13,
-							left: 13
-						}}
-					/>
-				</TouchableOpacity>
-				<TouchableOpacity
-					activeOpacity={0.97}
-					onPress={() => { navigation.navigate('NotFound') }}
-					style={{
-						position: 'relative',
-						top: -27,
-						right: Platform.OS === 'ios' ? -310 : -330,
-						zIndex: 99999,
-						elevation: 99999,
-						width: 50,
-						height: 50,
-						borderRadius: 5
-					}}>
-					<Settings
-						color="white"
+							top: 23,
+							right: Platform.OS === 'ios' ? -255 : -270,
+							zIndex: 99999,
+							elevation: 99999,
+							width: 50,
+							height: 50,
+							borderRadius: 5
+						}}>
+						<Plus
+							color="white"
+							style={{
+								position: 'relative',
+								top: 13,
+								left: 13
+							}}
+						/>
+					</TouchableOpacity>
+					<TouchableOpacity
+						activeOpacity={0.97}
+						onPress={() => { navigation.navigate('NotFound') }}
 						style={{
 							position: 'relative',
-							top: 13,
-							left: 13
-						}}
-					/>
-				</TouchableOpacity>
+							top: -27,
+							right: Platform.OS === 'ios' ? -310 : -330,
+							zIndex: 99999,
+							elevation: 99999,
+							width: 50,
+							height: 50,
+							borderRadius: 5
+						}}>
+						<Settings
+							color="white"
+							style={{
+								position: 'relative',
+								top: 13,
+								left: 13
+							}}
+						/>
+					</TouchableOpacity>
+				</View>
+				{children}
 			</View>
-			{children}
-		</View>
-	);
+		);
+	}
 }
 
 const styles = StyleSheet.create({

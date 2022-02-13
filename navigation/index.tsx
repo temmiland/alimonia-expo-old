@@ -62,7 +62,8 @@ function BottomTabNavigator() {
 			initialRouteName="Recipes"
 			screenOptions={{
 				tabBarActiveTintColor: Colors[colorScheme].tint,
-			}}>
+			}}
+		>
 			<BottomTab.Screen
 				name="Recipes"
 				component={RecipesScreen}
