@@ -20,6 +20,7 @@
 		"@react-navigation/native-stack": "^6.1.0",
 		"expo": "~44.0.0",
 		"expo-asset": "~8.4.4",
+		"expo-blur": "~11.0.0",
 		"expo-constants": "~13.0.0",
 		"expo-font": "~10.0.4",
 		"expo-linear-gradient": "~11.0.3",
@@ -42,8 +43,7 @@
 		"react-redux": "^7.2.6",
 		"redux": "^4.1.2",
 		"redux-devtools-extension": "^2.13.9",
-		"redux-loop": "^6.2.0",
-		"expo-blur": "~11.0.0"
+		"redux-loop": "^6.2.0"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.12.9",
