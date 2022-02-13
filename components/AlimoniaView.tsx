@@ -58,17 +58,17 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 					>
 						{
 							i18n.t('header.greetings')[
-							moment().hour() >= 0 && moment().hour() <= 4
-								? 1
-								: moment().hour() >= 4 && moment().hour() <= 11
-									? 3
-									: moment().hour() >= 11 && moment().hour() <= 13
-										? 4
-										: moment().hour() >= 13 && moment().hour() <= 18
-											? 0
-											: moment().hour() >= 18 && moment().hour() <= 21
-												? 2
-												: 1
+								moment().hour() >= 0 && moment().hour() <= 4
+									? 1
+									: moment().hour() >= 4 && moment().hour() <= 11
+										? 3
+										: moment().hour() >= 11 && moment().hour() <= 13
+											? 4
+											: moment().hour() >= 13 && moment().hour() <= 18
+												? 0
+												: moment().hour() >= 18 && moment().hour() <= 21
+													? 2
+													: 1
 							]
 						}
 					</Text>
@@ -84,7 +84,8 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 							width: 50,
 							height: 50,
 							borderRadius: 5
-						}}>
+						}}
+					>
 						<Plus
 							color="white"
 							style={{
@@ -106,7 +107,8 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 							width: 50,
 							height: 50,
 							borderRadius: 5
-						}}>
+						}}
+					>
 						<Settings
 							color="white"
 							style={{
