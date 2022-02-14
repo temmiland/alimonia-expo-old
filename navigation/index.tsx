@@ -11,7 +11,7 @@ import { ColorSchemeName, Platform, Pressable, Text, TouchableOpacity } from 're
 
 import Colors from '../constants/Colors';
 import useColorScheme from '../hooks/useColorScheme';
-import { RootStackParamList, RootTabParamList, RootTabScreenProps } from '../types';
+import { RootStackParamList, RootTabParamList, RootTabScreenProps, RootStackScreenProps } from '../types';
 import LinkingConfiguration from './LinkingConfiguration';
 import AddRecipeScreen from '../screens/AddRecipeScreen';
 import NotFoundScreen from '../screens/NotFoundScreen';
@@ -42,7 +42,9 @@ function RootNavigator() {
 			<Stack.Screen name="Root" component={BottomTabNavigator} options={{ headerShown: false }} />
 			<Stack.Screen name="NotFound" component={NotFoundScreen} options={{ title: 'Oops!', headerShown: false }} />
 			<Stack.Group screenOptions={{ presentation: 'modal' }}>
-				<Stack.Screen name="AddRecipe" component={AddRecipeScreen} />
+				<Stack.Screen name="AddRecipe" component={AddRecipeScreen} options={({ navigation }: RootStackScreenProps<'AddRecipe'>) => ({
+					headerShown: false
+				})} />
 			</Stack.Group>
 		</Stack.Navigator>
 	);
