@@ -1,30 +1,18 @@
 import { Text, View } from '../components/Themed';
 import { RootTabScreenProps } from '../types';
 import IconNoRecipes from '../assets/images/no_recipes.svg';
+import recipePlaceholder from '../assets/images/recipe_placeholder.jpeg';
 import i18n from '../i18n';
-import * as React from "react"
-import { useSelector, shallowEqual, useDispatch } from "react-redux"
-import { addRecipe, removeRecipe } from "../store/actionCreators"
-import { Dispatch } from "redux"
+import * as React from "react";
+import { useSelector, shallowEqual, useDispatch } from "react-redux";
 import { AlimoniaView } from '../components/AlimoniaView';
-import { Platform, SafeAreaView, ScrollView, StatusBar } from 'react-native';
+import { Platform, SafeAreaView, ScrollView, Image } from 'react-native';
 
 export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipes'>) {
+
 	const recipes: readonly IRecipe[] = useSelector(
 		(state: RecipeState) => state.recipes,
 		shallowEqual
-	)
-
-	const dispatch: Dispatch<any> = useDispatch()
-
-	const saveRecipe = React.useCallback(
-		(recipe: IRecipe) => dispatch(addRecipe(recipe)),
-		[dispatch]
-	)
-
-	const deleteRecipe = React.useCallback(
-		(recipe: IRecipe) => dispatch(removeRecipe(recipe)),
-		[dispatch]
 	)
 
 	return (
@@ -37,7 +25,7 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 								style={{
 									backgroundColor: 'transparent',
 									width: '100%',
-									top: Platform.OS === 'ios' ? 100 : 150,
+									top: Platform.OS === 'ios' ? 105 : 150,
 									marginBottom: Platform.OS === 'ios' ? 105 : 160
 								}}
 								contentContainerStyle={{
@@ -53,7 +41,7 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 												{
 													backgroundColor: '#232624',
 													width: '44%',
-													height: 200,
+													height: 250,
 													borderRadius: 10,
 													margin: '4%',
 													marginTop: '2%',
@@ -78,18 +66,42 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 											]
 											}
 										>
+											<Image
+												style={{
+													width: '100%',
+													height: '70%',
+													borderTopLeftRadius: 10,
+													borderTopRightRadius: 10
+												}}
+												source={ recipePlaceholder }
+											/>
 											<Text
 												style={{
-													alignItems: 'center',
-													marginTop: 10,
-													textAlign: 'center',
-													lineHeight: 25,
-													fontSize: 18
+													marginTop: 3,
+													marginLeft: 5,
+													marginRight: 5,
+													textAlign: 'left',
+													lineHeight: 20,
+													fontSize: 13,
+													fontWeight: '600',
+													height: '19%'
 												}}
 												lightColor="rgba(0,0,0,0.8)"
 												darkColor="rgba(255,255,255,0.8)"
 											>
 												{ recipe.title }
+											</Text>
+											<Text
+												style={{
+													marginTop: 1,
+													marginLeft: 6,
+													textAlign: 'left',
+													fontSize: 12
+												}}
+												lightColor="rgba(0,0,0,0.8)"
+												darkColor="rgba(255,255,255,0.8)"
+											>
+												{ "#vegan and 4 more" }
 											</Text>
 										</View>
 									))
@@ -105,9 +117,9 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 								style={{
 									alignItems: 'center',
 									marginHorizontal: 35,
-									textAlign: 'center',
+									textAlign: 'left',
 									lineHeight: 25,
-									fontSize: 16
+									fontSize: 14
 								}}
 								lightColor="rgba(0,0,0,0.8)"
 								darkColor="rgba(255,255,255,0.8)"
