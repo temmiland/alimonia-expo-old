@@ -11,7 +11,6 @@ export default function ShoppingListScreen({ navigation }: RootTabScreenProps<'R
 			<IconEmptyCart width="55%" height="40%" style={{ marginTop: 50 }} />
 			<Text
 				style={{
-					alignItems: 'center',
 					marginHorizontal: 35,
 					textAlign: 'center',
 					lineHeight: 25,
