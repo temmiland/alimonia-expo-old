@@ -75,7 +75,7 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 					style={{
 						position: 'absolute',
 						top: Platform.OS === 'ios' ? 5 : 20,
-						right: Platform.OS === 'ios' ? 15 : 20,
+						right: Platform.OS === 'ios' ? 5 : 20,
 						zIndex: 99999,
 						elevation: 99999,
 						width: 100,

@@ -4,11 +4,11 @@ const initialState: RecipeState = {
 	recipes: [
 		{
 			id: 1,
-			title: "post 1"
+			title: "Cremiges Kartoffelpüree mit Parmesan & Kürbisragout"
 		},
 		{
 			id: 2,
-			title: "post 2"
+			title: "Lachs mit karamellisiertem Zitrus-Rosenkohl & Granatapfel"
 		}
 	],
 }
