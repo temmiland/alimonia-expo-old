@@ -36,7 +36,7 @@ export default function App() {
 	} else {
 		return (
 			<Provider store={store}>
-				<SafeAreaProvider>
+				<SafeAreaProvider style={{ backgroundColor: "#101010" }}>
 					<Navigation colorScheme={colorScheme} />
 					<StatusBar />
 				</SafeAreaProvider>
