@@ -1,6 +1,6 @@
 {
 	"titles": {
-		"recipes": "Rezepte",
+		"recipes": "Kochrezepte",
 		"shoppingList": "Einkaufsliste"
 	},
 	"screens": {
@@ -19,11 +19,18 @@
 	"header": {
 		"hello": "Hallo",
 		"greetings": [
-			"Wie geht es dir heute? ☺️",
-			"Gute Nacht ✨",
-			"Guten Abend 🌔",
-			"Guten Morgen ☀️",
-			"Lass es dir schmecken 🍴"
+			"Wie geht es dir heute?",
+			"Gute Nacht",
+			"Guten Abend",
+			"Guten Morgen",
+			"Lass es dir schmecken"
+		],
+		"greetingsEmojis": [
+			" ☺️",
+			" ✨",
+			" 🌔",
+			" ☀️",
+			" 🍴"
 		]
 	}
 }

@@ -64,6 +64,9 @@ function BottomTabNavigator() {
 			initialRouteName="Recipes"
 			screenOptions={{
 				tabBarActiveTintColor: Colors[colorScheme].tint,
+				tabBarLabelStyle: {
+					fontFamily: 'BreeSerif_400Regular'
+				}
 			}}
 		>
 			<BottomTab.Screen
