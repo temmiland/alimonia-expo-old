@@ -45,35 +45,62 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 								style={{
 									top: 70,
 									left: 25,
-									fontSize: 25,
-									fontWeight: '600'
+									fontSize: 24,
+									fontWeight: '600',
 								}}
 							>
 								{i18n.t('header.hello') + ' ' + 'Tom'}
 							</Text>
 							<Text
 								style={{
-									top: 70,
-									left: 25,
-									fontSize: 14,
-									fontWeight: '300'
+									top: 68,
+									left: 25
 								}}
 							>
-								{
-									i18n.t('header.greetings')[
-										moment().hour() >= 0 && moment().hour() <= 4
-											? 1
-											: moment().hour() >= 4 && moment().hour() <= 11
-												? 3
-												: moment().hour() >= 11 && moment().hour() <= 13
-													? 4
-													: moment().hour() >= 13 && moment().hour() <= 18
-														? 0
-														: moment().hour() >= 18 && moment().hour() <= 21
-															? 2
-															: 1
-									]
-								}
+								<Text
+									style={{
+										fontSize: 14,
+										fontWeight: '300',
+										display: 'flex'
+									}}
+								>
+									{
+										i18n.t('header.greetings')[
+											moment().hour() >= 0 && moment().hour() <= 4
+												? 1
+												: moment().hour() >= 4 && moment().hour() <= 11
+													? 3
+													: moment().hour() >= 11 && moment().hour() <= 13
+														? 4
+														: moment().hour() >= 13 && moment().hour() <= 18
+															? 0
+															: moment().hour() >= 18 && moment().hour() <= 21
+																? 2
+																: 1
+										]
+									}
+								</Text>
+								<Text
+									style={{
+										fontSize: 13,
+									}}
+								>
+									{
+										i18n.t('header.greetingsEmojis')[
+											moment().hour() >= 0 && moment().hour() <= 4
+												? 1
+												: moment().hour() >= 4 && moment().hour() <= 11
+													? 3
+													: moment().hour() >= 11 && moment().hour() <= 13
+														? 4
+														: moment().hour() >= 13 && moment().hour() <= 18
+															? 0
+															: moment().hour() >= 18 && moment().hour() <= 21
+																? 2
+																: 1
+										]
+									}
+								</Text>
 							</Text>
 							<TouchableOpacity
 								activeOpacity={0.97}
