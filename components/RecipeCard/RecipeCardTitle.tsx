@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import styled from 'styled-components/native';
-import { Text } from '../Themed';
+import { Text } from '../Typography';
 
 interface RecipeCardTitleProps {
 	ownKey: number,

@@ -6,8 +6,8 @@ import IconNoRecipes from '../assets/images/no_recipes.svg';
 import i18n from '../i18n';
 import { isEmpty } from 'lodash';
 import { AlimoniaView } from '../components/AlimoniaView';
-import { Text } from '../components/Themed';
 import { RecipeCard } from '../components/RecipeCard/RecipeCard';
+import { EmptyPageTitle } from "../components/Typography";
 
 
 export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipes'>) {
@@ -54,17 +54,9 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 					: (
 						<>
 							<IconNoRecipes width="75%" height="40%" style={{ marginTop: 50 }} />
-							<Text
-								style={{
-									marginHorizontal: 35,
-									textAlign: 'center',
-									lineHeight: 25,
-									fontSize: 16,
-									color: 'rgba(255,255,255,0.8)'
-								}}
-							>
+							<EmptyPageTitle>
 								{ i18n.t('screens.Recipes.no_recipes_found') }
-							</Text>
+							</EmptyPageTitle>
 						</>
 					)
 			}

@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Platform, TouchableOpacity, TextInput } from 'react-native';
-import { AlimoniaView } from '../components/AlimoniaView';
-import { Text, View } from '../components/Themed';
+import { Platform, TouchableOpacity, TextInput, View } from 'react-native';
 import { Dispatch } from "redux";
 import { useDispatch } from "react-redux";
-import { addRecipe } from "../store/actionCreators";
 import { RootStackScreenProps } from "../types";
+import { addRecipe } from "../store/actionCreators";
+import { AlimoniaView } from '../components/AlimoniaView';
+import { Text, ModalLeft, ModalRight, ModalHeader, InputText } from "../components/Typography";
+import i18n from "../i18n";
 
 export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'AddRecipe'>) {
 
@@ -30,35 +31,29 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 		>
 			<View
 				style={{
-					position: 'absolute',
-					top: 20,
+					position: 'relative',
+					top: 0,
 					backgroundColor: 'transparent',
-					width: '100%'
+					width: '100%',
+					height: '100%'
 				}}
 			>
 				<TouchableOpacity
 					onPress={ closeModal }
-					activeOpacity={0.97}
+					activeOpacity={0.1}
 					style={{
 						position: 'absolute',
-						top: Platform.OS === 'ios' ? 5 : 20,
-						left: Platform.OS === 'ios' ? 15 : 20,
+						top: Platform.OS === 'ios' ? 15 : 35,
+						left: Platform.OS === 'ios' ? 20 : 20,
 						zIndex: 99999,
 						elevation: 99999,
-						width: 100,
+						width: '45%',
 						height: 25,
 						borderRadius: 5,
-						alignItems: Platform.OS === 'ios' ? 'baseline' : 'center',
+						alignItems: Platform.OS === 'ios' ? 'baseline' : 'center'
 					}}
 				>
-					<Text
-						style={{
-							textAlign: 'left',
-							fontSize: 16
-						}}
-					>
-						Abbrechen
-					</Text>	
+					<ModalLeft children={ i18n.t('screens.AddRecipes.cancel') } />
 				</TouchableOpacity>
 				<TouchableOpacity
 					disabled={!recipeName}
@@ -71,54 +66,23 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 						)
 						: ('')
 					}
-					activeOpacity={0.97}
+					activeOpacity={0.1}
 					style={{
 						position: 'absolute',
-						top: Platform.OS === 'ios' ? 5 : 20,
-						right: Platform.OS === 'ios' ? 5 : 20,
+						top: Platform.OS === 'ios' ? 15 : 35,
+						right: Platform.OS === 'ios' ? 20 : 20,
 						zIndex: 99999,
 						elevation: 99999,
-						width: 100,
+						width: '45%',
 						height: 25,
 						borderRadius: 5,
-						alignItems: Platform.OS === 'ios' ? 'baseline' : 'center',
+						alignItems: Platform.OS === 'ios' ? 'baseline' : 'center'
 					}}
 				>
-					<Text
-						style={{
-							textAlign: 'right',
-							fontSize: 16,
-							fontWeight: '600',
-							color: !recipeName ? '#b4b4b4' : '#fff',
-						}}
-					>
-						Hinzufügen
-					</Text>
+					<ModalRight active={!recipeName} children={ i18n.t('screens.AddRecipes.add') } />
 				</TouchableOpacity>
-				<Text
-					style={{
-						marginTop: Platform.OS === 'ios' ? 50 : 80,
-						marginLeft: 15,
-						textAlign: 'left',
-						fontSize: 34,
-						fontWeight: '600',
-						position: 'relative'
-					}}
-				>
-					Neues Rezept
-				</Text>
-				<Text
-					style={{
-						marginTop: 40,
-						marginLeft: 18,
-						textAlign: 'left',
-						fontSize: 12,
-						fontWeight: '600',
-						position: 'relative'
-					}}
-				>
-					Rezeptname
-				</Text>
+				<ModalHeader children={ i18n.t('screens.AddRecipes.new_recipe') } />
+				<InputText children={ i18n.t('screens.AddRecipes.recipe_name') } />
 				<TextInput
 					style={{
 						height: 50,
@@ -128,11 +92,12 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 						padding: 10,
 						backgroundColor: '#fff',
 						borderRadius: 10,
-						color: '#000'
+						color: '#000',
+						fontFamily: 'BreeSerif_Regular'
 					}}
-					placeholder="Eierkuchen"
-					placeholderTextColor="#212124"
-					onChangeText={setRecipeName}
+					placeholder={ i18n.t('screens.AddRecipes.recipe_name_example') }
+					placeholderTextColor="#b4b4b4"
+					onChangeText={ setRecipeName }
 				/>
 			</View>
 		</AlimoniaView>
