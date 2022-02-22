@@ -4,6 +4,13 @@
 		"shoppingList": "Shopping list"
 	},
 	"screens": {
+		"AddRecipes": {
+			"cancel": "Cancel",
+			"add": "Add",
+			"new_recipe": "New recipe",
+			"recipe_name": "Recipe name",
+			"recipe_name_example": "Vegan pancakes"
+		},
 		"Recipes": {
 			"no_recipes_found": "Your recipe book seems to be empty.\nSo let's create recipes together!"
 		},
@@ -19,18 +26,11 @@
 	"header": {
 		"hello": "Hello",
 		"greetings": [
-			"How are you?",
-			"Good night",
-			"Good evening",
-			"Good morning",
-			"Happy lunchtime"
-		],
-		"greetingsEmojis": [
-			" ☺️",
-			" ✨",
-			" 🌔",
-			" ☀️",
-			" 🍴"
+			"How are you? ☺️",
+			"Good night ✨",
+			"Good evening 🌔",
+			"Good morning ☀️",
+			"Happy lunchtime 🍴"
 		]
 	}
 }

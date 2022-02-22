@@ -1,14 +1,15 @@
 
-import React from 'react'; import moment from 'moment';
+import React from 'react';
+import moment from 'moment';
 import { CompositeNavigationProp } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, RootTabParamList } from '../types';
-import { Text, View } from './Themed';
 import { Plus, Settings } from 'react-native-feather';
-import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
+import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import i18n from '../i18n';
+import { HeaderTitle, HeaderSubTitle } from './Typography';
 
 export interface AlimoniaViewProps {
 	navigation: CompositeNavigationProp<
@@ -41,79 +42,38 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 								backgroundColor: 'transparent'
 							}}
 						>
-							<Text
-								style={{
-									top: 70,
-									left: 25,
-									fontSize: 24,
-									fontWeight: '600',
-								}}
-							>
-								{i18n.t('header.hello') + ' ' + 'Tom'}
-							</Text>
-							<Text
-								style={{
-									top: 68,
-									left: 25
-								}}
-							>
-								<Text
-									style={{
-										fontSize: 14,
-										fontWeight: '300',
-										display: 'flex'
-									}}
-								>
-									{
-										i18n.t('header.greetings')[
-											moment().hour() >= 0 && moment().hour() <= 4
-												? 1
-												: moment().hour() >= 4 && moment().hour() <= 11
-													? 3
-													: moment().hour() >= 11 && moment().hour() <= 13
-														? 4
-														: moment().hour() >= 13 && moment().hour() <= 18
-															? 0
-															: moment().hour() >= 18 && moment().hour() <= 21
-																? 2
-																: 1
-										]
-									}
-								</Text>
-								<Text
-									style={{
-										fontSize: 13,
-									}}
-								>
-									{
-										i18n.t('header.greetingsEmojis')[
-											moment().hour() >= 0 && moment().hour() <= 4
-												? 1
-												: moment().hour() >= 4 && moment().hour() <= 11
-													? 3
-													: moment().hour() >= 11 && moment().hour() <= 13
-														? 4
-														: moment().hour() >= 13 && moment().hour() <= 18
-															? 0
-															: moment().hour() >= 18 && moment().hour() <= 21
-																? 2
-																: 1
-										]
-									}
-								</Text>
-							</Text>
+							<HeaderTitle>
+								{ i18n.t('header.hello') + ' ' + 'Tom' }
+							</HeaderTitle>
+							<HeaderSubTitle>
+								{
+									i18n.t('header.greetings')[
+										moment().hour() >= 0 && moment().hour() <= 4
+											? 1
+											: moment().hour() >= 4 && moment().hour() <= 11
+												? 3
+												: moment().hour() >= 11 && moment().hour() <= 13
+													? 4
+													: moment().hour() >= 13 && moment().hour() <= 18
+														? 0
+														: moment().hour() >= 18 && moment().hour() <= 21
+															? 2
+															: 1
+									]
+								}
+							</HeaderSubTitle>
 							<TouchableOpacity
 								activeOpacity={0.97}
 								onPress={() => { navigation.navigate(addScreen) }}
 								style={{
 									position: 'relative',
-									top: 23,
+									top: 15,
 									right: Platform.OS === 'ios' ? -255 : -270,
 									zIndex: 99999,
 									elevation: 99999,
 									width: 50,
 									height: 50,
-									borderRadius: 5
+									borderRadius: 15
 								}}
 							>
 								<Plus
@@ -130,13 +90,13 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 								onPress={() => { navigation.navigate('NotFound') }}
 								style={{
 									position: 'relative',
-									top: -27,
+									top: -35,
 									right: Platform.OS === 'ios' ? -310 : -330,
 									zIndex: 99999,
 									elevation: 99999,
 									width: 50,
 									height: 50,
-									borderRadius: 5
+									borderRadius: 15
 								}}
 							>
 								<Settings

@@ -4,6 +4,13 @@
 		"shoppingList": "Einkaufsliste"
 	},
 	"screens": {
+		"AddRecipes": {
+			"cancel": "Abbrechen",
+			"add": "Hinzufügen",
+			"new_recipe": "Neues Rezept",
+			"recipe_name": "Rezeptname",
+			"recipe_name_example": "Vegane Pancakes"
+		},
 		"Recipes": {
 			"no_recipes_found": "Dein Rezeptbuch scheint leer zu sein.\nLass uns gemeinsam Rezepte anlegen!"
 		},
@@ -19,18 +26,11 @@
 	"header": {
 		"hello": "Hallo",
 		"greetings": [
-			"Wie geht es dir heute?",
-			"Gute Nacht",
-			"Guten Abend",
-			"Guten Morgen",
-			"Lass es dir schmecken"
-		],
-		"greetingsEmojis": [
-			" ☺️",
-			" ✨",
-			" 🌔",
-			" ☀️",
-			" 🍴"
+			"Wie geht es dir heute? ☺️",
+			"Gute Nacht ✨",
+			"Guten Abend 🌔",
+			"Guten Morgen ☀️",
+			"Lass es dir schmecken 🍴"
 		]
 	}
 }
