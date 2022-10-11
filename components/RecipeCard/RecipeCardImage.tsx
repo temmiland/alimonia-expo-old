@@ -12,7 +12,7 @@ export const RecipeCardImage = styled(Image).attrs(() => ({
 	source: recipePlaceholder
   }))`
 	width: 100%;
-	height: 70%;
+	height: 161px;
 	border-top-left-radius: 10px;
 	border-top-right-radius: 10px;
 	opacity: ${ (p: RecipeCardImageProps) => p.pressedKey === p.ownKey ? 0.5 : 1 };

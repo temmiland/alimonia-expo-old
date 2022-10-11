@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import { RootStackScreenProps } from "../types";
 import { addRecipe } from "../store/actionCreators";
 import { AlimoniaView } from '../components/AlimoniaView';
-import { Text, ModalLeft, ModalRight, ModalHeader, InputText } from "../components/Typography";
+import { ModalLeft, ModalRight, ModalHeader, InputText } from "../components/Typography";
 import i18n from "../i18n";
 
 export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'AddRecipe'>) {
@@ -93,7 +93,7 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 						backgroundColor: '#fff',
 						borderRadius: 10,
 						color: '#000',
-						fontFamily: 'BreeSerif_Regular'
+						fontFamily: 'Lato_400Regular'
 					}}
 					placeholder={ i18n.t('screens.AddRecipes.recipe_name_example') }
 					placeholderTextColor="#b4b4b4"

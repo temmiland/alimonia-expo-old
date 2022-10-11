@@ -9,9 +9,7 @@ interface RecipeCardTitleProps {
 };
 
 export const RecipeCardTitle = styled(Text)`
-	margin-top: 3px;
-	margin-left: 5px;
-	margin-right: 5px;
+	margin: 4px 5px;
 	text-align: left;
 	line-height: ${Platform.OS === 'ios' ? '20px' : '17px'};
 	font-size: 13px;

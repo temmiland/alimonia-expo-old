@@ -14,19 +14,19 @@ export const Text = styled(DefaultText)<TextProps>`
 	text-align: left;
 	font-size: ${ p => p.fontSize };
 	color: #fff;
-	font-family: 'BreeSerif_Regular';
+	font-family: 'Lato_400Regular';
 `;
 
 export const TextItalic = styled(Text)<TextProps>`
-	font-family: 'BreeSerif_Italic';
+	font-family: 'Lato_400Regular_Italic';
 `;
 
 export const TextBold = styled(Text)<TextProps>`
-	font-family: 'BreeSerif_Bold';
+	font-family: 'Lato_700Bold';
 `;
 
 export const TextBoldItalic = styled(Text)<TextProps>`
-	font-family: 'BreeSerif_BoldItalic';
+	font-family: 'Lato_700Bold_Italic';
 `;
 
 export const HeaderTitle = styled(TextBold)<TextProps>`

@@ -2,6 +2,21 @@ import { FontAwesome } from '@expo/vector-icons';
 import * as Font from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
+import {
+	Lato_100Thin,
+	Lato_100Thin_Italic,
+	Lato_300Light,
+	Lato_300Light_Italic,
+	Lato_400Regular,
+	Lato_400Regular_Italic,
+	Lato_700Bold,
+	Lato_700Bold_Italic,
+	Lato_900Black,
+	Lato_900Black_Italic,
+  } from '@expo-google-fonts/lato';
+import {
+	BreeSerif_400Regular
+} from '@expo-google-fonts/bree-serif';
 
 export default function useCachedResources() {
 	const [isLoadingComplete, setLoadingComplete] = useState(false);
@@ -15,10 +30,17 @@ export default function useCachedResources() {
 				// Load fonts
 				await Font.loadAsync({
 					...FontAwesome.font,
-					'BreeSerif_Regular': require('../assets/fonts/Bree-Serif-Regular.otf'),
-					'BreeSerif_Italic': require('../assets/fonts/Bree-Serif-Italic.otf'),
-					'BreeSerif_Bold': require('../assets/fonts/Bree-Serif-Bold.otf'),
-					'BreeSerif_BoldItalic': require('../assets/fonts/Bree-Serif-Bold-Italic.otf'),
+					Lato_100Thin,
+					Lato_100Thin_Italic,
+					Lato_300Light,
+					Lato_300Light_Italic,
+					Lato_400Regular,
+					Lato_400Regular_Italic,
+					Lato_700Bold,
+					Lato_700Bold_Italic,
+					Lato_900Black,
+					Lato_900Black_Italic,
+					BreeSerif_400Regular
 				});
 			} catch (e) {
 				// We might want to provide this error information to an error reporting service

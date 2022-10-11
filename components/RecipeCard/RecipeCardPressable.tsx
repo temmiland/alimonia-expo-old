@@ -16,10 +16,10 @@ export const RecipeCardPressable = styled(Pressable)`
 			? '#1e211f'
 			: '#232624'
 	)};
-	width: 44%;
-	height: 250px;
+	width: 90%;
+	min-height: 210px;
 	borderRadius: 10px;
-	margin: 4%;
+	margin: 8%;
 	marginTop: 2%;
 	marginBottom: 2%;
 	shadow-color: #000;

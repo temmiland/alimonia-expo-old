@@ -59,7 +59,7 @@ function BottomTabNavigator() {
 			screenOptions={{
 				tabBarActiveTintColor: '#fff',
 				tabBarLabelStyle: {
-					fontFamily: 'BreeSerif_Regular',
+					fontFamily: 'Lato_400Regular',
 				}
 			}}
 		>

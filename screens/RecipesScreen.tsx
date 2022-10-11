@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { Platform, SafeAreaView, ScrollView } from 'react-native';
+import React, { ReactElement, useState } from "react";
+import { Platform, SafeAreaView, View } from 'react-native';
 import { useSelector, shallowEqual } from "react-redux";
+import MasonryList from '@react-native-seoul/masonry-list';
 import { RootTabScreenProps } from '../types';
 import IconNoRecipes from '../assets/images/no_recipes.svg';
 import i18n from '../i18n';
@@ -9,12 +10,11 @@ import { AlimoniaView } from '../components/AlimoniaView';
 import { RecipeCard } from '../components/RecipeCard/RecipeCard';
 import { EmptyPageTitle } from "../components/Typography";
 
-
 export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipes'>) {
 
 	const [pressedKey, setPressedKey] = useState<number | undefined>(undefined);
 
-	const recipes: readonly IRecipe[] = useSelector(
+	const recipes: IRecipe[] = useSelector(
 		(state: RecipeState) => state.recipes,
 		shallowEqual
 	)
@@ -24,31 +24,36 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 			{
 				!isEmpty(recipes)
 					? (
-						<SafeAreaView>
-							<ScrollView
+						<SafeAreaView
 								style={{
+									flex: 1,
 									backgroundColor: 'transparent',
 									width: '100%',
-									top: Platform.OS === 'ios' ? 105 : 150,
-									marginBottom: Platform.OS === 'ios' ? 105 : 160
+									top: Platform.OS === 'ios' ? 140 : 150,
+									marginBottom: Platform.OS === 'ios' ? 140 : 160
 								}}
-								contentContainerStyle={{
+							>
+							<MasonryList
+								keyExtractor={(item: IRecipe): string => item.id}
+								ListHeaderComponent={<View />}
+								numColumns={2}
+								data={recipes}
+								style={{
 									flexDirection: 'row',
 									flexWrap: 'wrap'
 								}}
-							>
-								{
-									recipes.map((recipe, i) => (
+								renderItem={
+									({ item, i }: { item: any; i: number; }): ReactElement => (
 										<RecipeCard
 											key={i}
 											ownKey={i}
 											pressedKey={pressedKey}
 											setPressedKey={setPressedKey}
-											recipe={recipe}
+											recipe={item}
 										/>
-									))
+									)
 								}
-							</ScrollView>
+							/>
 						</SafeAreaView>
 					)
 					: (
