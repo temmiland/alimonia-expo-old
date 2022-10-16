@@ -14,9 +14,6 @@ import {
 	Lato_900Black,
 	Lato_900Black_Italic,
   } from '@expo-google-fonts/lato';
-import {
-	BreeSerif_400Regular
-} from '@expo-google-fonts/bree-serif';
 
 export default function useCachedResources() {
 	const [isLoadingComplete, setLoadingComplete] = useState(false);
@@ -39,8 +36,7 @@ export default function useCachedResources() {
 					Lato_700Bold,
 					Lato_700Bold_Italic,
 					Lato_900Black,
-					Lato_900Black_Italic,
-					BreeSerif_400Regular
+					Lato_900Black_Italic
 				});
 			} catch (e) {
 				// We might want to provide this error information to an error reporting service

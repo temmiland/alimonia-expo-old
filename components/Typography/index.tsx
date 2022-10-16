@@ -1,5 +1,7 @@
 import { Text as DefaultText, Platform } from 'react-native';
 import styled from 'styled-components/native';
+import { RFPercentage, RFValue } from "react-native-responsive-fontsize";
+
 
 type TextProps = {
 	margin?: string,
@@ -32,13 +34,19 @@ export const TextBoldItalic = styled(Text)<TextProps>`
 export const HeaderTitle = styled(TextBold)<TextProps>`
 	top: 65px;
 	left: 25px;
-	font-size: 24px;
+	font-size: ${RFValue(24, 812)}px;
+	height: 30px;
+	width: 60%;
+	margin-top: ${Platform.OS === 'ios' ? '0px' : '-5px'};
+  }
 `;
 
 export const HeaderSubTitle = styled(Text)<TextProps>`
 	top: 62px;
 	left: 25px;
-	font-size: 14px;
+	font-size: ${RFValue(14, 812)}px;
+	width: 60%;
+	margin-top: ${Platform.OS === 'ios' ? '0px' : '5px'};
 `;
 
 export const EmptyPageTitle = styled(Text)<TextProps>`
@@ -46,17 +54,17 @@ export const EmptyPageTitle = styled(Text)<TextProps>`
 	font-weight: 600;
 	margin-horizontal: 35px;
 	line-height: 25px;
-	font-size: 16px;
+	font-size: ${RFValue(16, 812)}px;
 `;
 
 export const NotFoundTitle = styled(TextBold)<TextProps>`
 	text-align: center;
-	font-size: 19px;
+	font-size: ${RFValue(19, 812)}px;
 `;
 
 export const NotFoundText = styled(Text)<TextProps>`
 	text-align: center;
-	font-size: 15px;
+	${RFValue(15, 812)}px;
 	margin-top: 16px;
 	padding-vertical: 15px;
 `;
@@ -64,34 +72,34 @@ export const NotFoundText = styled(Text)<TextProps>`
 export const NotFoundLink = styled(Text)<TextProps>`
 	text-align: center;
 	margin-top: 16px;
-	font-size: 14px;
+	font-size: ${RFValue(14, 812)}px;
 	color: #2e78b7;
 `;
 
 export const ModalLeft = styled(Text)<TextProps>`
 	width: 100%;
 	text-align: left;
-	font-size: 16px;
+	font-size: ${RFValue(18, 812)}px;
 `;
 
 export const ModalRight = styled(TextBold)<TextProps>`
 	width: 100%;
 	text-align: right;
-	font-size: 16px;
+	font-size: ${RFValue(18, 812)}px;
 	color: ${ p => p.active ? '#b4b4b4' : '#fff' };
 `;
 
 export const ModalHeader = styled(TextBold)<TextProps>`
 	margin-top: ${Platform.OS === 'ios' ? '50px' : '80px'};
-	margin-left: 15px;
+	margin-left: 20px;
 	text-align: left;
-	font-size: 34px;
+	font-size: ${RFValue(34, 812)}px;
 	position: relative;
 `;
 
 export const InputText = styled(TextBold)<TextProps>`
 	margin-top: 40px;
-	margin-left: 18px;
-	font-size: 12px;
+	margin-left: 25px;
+	font-size: ${RFValue(12, 812)}px;
 	position: relative;
 `;
