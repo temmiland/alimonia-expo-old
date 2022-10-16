@@ -43,7 +43,7 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 							}}
 						>
 							<HeaderTitle>
-								{ i18n.t('header.hello') + ' ' + 'Temmi' }
+								{ i18n.t('header.hello') + ' ' + 'Emilia' }
 							</HeaderTitle>
 							<HeaderSubTitle>
 								{
@@ -68,7 +68,7 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 								style={{
 									position: 'relative',
 									top: 15,
-									right: Platform.OS === 'ios' ? -255 : -270,
+									right: Platform.OS === 'ios' ? -255 : -280,
 									zIndex: 99999,
 									elevation: 99999,
 									width: 50,
@@ -91,7 +91,7 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 								style={{
 									position: 'relative',
 									top: -35,
-									right: Platform.OS === 'ios' ? -310 : -330,
+									right: Platform.OS === 'ios' ? -310 : -340,
 									zIndex: 99999,
 									elevation: 99999,
 									width: 50,

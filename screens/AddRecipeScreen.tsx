@@ -43,7 +43,7 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 					activeOpacity={0.1}
 					style={{
 						position: 'absolute',
-						top: Platform.OS === 'ios' ? 15 : 35,
+						top: Platform.OS === 'ios' ? 15 : 50,
 						left: Platform.OS === 'ios' ? 20 : 20,
 						zIndex: 99999,
 						elevation: 99999,
@@ -69,7 +69,7 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 					activeOpacity={0.1}
 					style={{
 						position: 'absolute',
-						top: Platform.OS === 'ios' ? 15 : 35,
+						top: Platform.OS === 'ios' ? 15 : 50,
 						right: Platform.OS === 'ios' ? 20 : 20,
 						zIndex: 99999,
 						elevation: 99999,
@@ -86,7 +86,7 @@ export default function AddRecipeScreen({ navigation }: RootStackScreenProps<'Ad
 				<TextInput
 					style={{
 						height: 50,
-						margin: 12,
+						margin: 20,
 						marginTop: 6,
 						borderWidth: 1,
 						padding: 10,

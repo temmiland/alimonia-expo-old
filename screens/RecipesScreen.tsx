@@ -29,8 +29,8 @@ export default function RecipesScreen({ navigation }: RootTabScreenProps<'Recipe
 									flex: 1,
 									backgroundColor: 'transparent',
 									width: '100%',
-									top: Platform.OS === 'ios' ? 140 : 150,
-									marginBottom: Platform.OS === 'ios' ? 140 : 160
+									top: 141,
+									marginBottom: 141
 								}}
 							>
 							<MasonryList

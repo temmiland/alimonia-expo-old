@@ -60,6 +60,7 @@ function BottomTabNavigator() {
 				tabBarActiveTintColor: '#fff',
 				tabBarLabelStyle: {
 					fontFamily: 'Lato_400Regular',
+					marginBottom: 5
 				}
 			}}
 		>
