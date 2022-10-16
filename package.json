@@ -52,7 +52,8 @@
     "redux": "^4.1.2",
     "redux-devtools-extension": "^2.13.9",
     "redux-loop": "^6.2.0",
-    "styled-components": "^5.3.3"
+    "styled-components": "^5.3.3",
+    "expo-dev-client": "~0.8.6"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",
