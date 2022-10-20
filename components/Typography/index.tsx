@@ -64,7 +64,7 @@ export const NotFoundTitle = styled(TextBold)<TextProps>`
 
 export const NotFoundText = styled(Text)<TextProps>`
 	text-align: center;
-	${RFValue(15, 812)}px;
+	font-size: ${RFValue(15, 812)}px;
 	margin-top: 16px;
 	padding-vertical: 15px;
 `;
