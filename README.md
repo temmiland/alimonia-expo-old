@@ -7,7 +7,7 @@
 **alimonia-expo-old** was an early cross-platform attempt to bring the idea of *alimonia* to life, built with **Expo / React Native**.
 It followed the first native prototype, [**alimonia-ios**](https://github.com/temmiland/alimonia-ios), and explored a shared iOS, Android, and web codebase for creating personalized nutrition plans and organizing grocery shopping.
 
-Development was later discontinued in favor of a rebuilt cross-platform version: [**alimonia-app**](https://github.com/temmiland/alimonia-app), the current and actively developed app.
+Development was later discontinued in favor of a rebuilt cross-platform version: [**alimonia-expo**](https://github.com/temmiland/alimonia-expo), the current and actively developed app.
 
 ## Documentation
 
@@ -55,12 +55,12 @@ npm run web
 ## Status
 
 🚧 **Not actively developed**
-Development has moved to [**alimonia-app**](https://github.com/temmiland/alimonia-app).
+Development has moved to [**alimonia-expo**](https://github.com/temmiland/alimonia-expo).
 
 ## Related
 
 - [alimonia-ios Repository](https://github.com/temmiland/alimonia-ios) — the first native iOS prototype
-- [alimonia-app Repository](https://github.com/temmiland/alimonia-app) — the current, actively developed app
+- [alimonia-expo Repository](https://github.com/temmiland/alimonia-expo) — the current, actively developed app
 
 ## License
 
