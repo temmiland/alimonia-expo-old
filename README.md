@@ -65,4 +65,4 @@ Development has moved to [**alimonia-expo**](https://github.com/temmiland/alimon
 ## License
 
 alimonia-expo-old is licensed under the MIT License.
-See [license.md](https://github.com/temmiland/alimonia-expo-old/blob/main/license.md) for more information.
+See [LICENSE.md](https://github.com/temmiland/alimonia-expo-old/blob/main/LICENSE.md) for more information.
