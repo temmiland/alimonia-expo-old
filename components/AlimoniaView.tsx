@@ -43,7 +43,7 @@ export class AlimoniaView extends React.Component<AlimoniaViewProps, object> {
 							}}
 						>
 							<HeaderTitle>
-								{ i18n.t('header.hello') + ' ' + 'Emilia' }
+								{ i18n.t('header.hello') + ' ' + 'Temmi' }
 							</HeaderTitle>
 							<HeaderSubTitle>
 								{
