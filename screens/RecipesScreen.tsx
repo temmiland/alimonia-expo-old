@@ -1,5 +1,6 @@
 import React, { ReactElement, useState } from "react";
-import { Platform, SafeAreaView, View } from 'react-native';
+import { Platform, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector, shallowEqual } from "react-redux";
 import MasonryList from '@react-native-seoul/masonry-list';
 import { RootTabScreenProps } from '../types';
